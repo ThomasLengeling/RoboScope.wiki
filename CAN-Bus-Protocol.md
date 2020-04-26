@@ -39,6 +39,14 @@ The MCP2562 is a CAN BUS protocol 2.0.
 - Data package size 8 bytes 
 
 
-## Can Bus Message
+## Can Bus Motor Control Message
 
+4 unsigned byte per motor control msg
+
+ 
+- Unsigned byte ranges from 0 - 255.
+- 2 bytes for Color Manipulation
+  - 16 bits color format
+- 1 byte for motor height
+- 1 byte for interaction values
 
