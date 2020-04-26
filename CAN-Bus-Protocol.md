@@ -41,19 +41,21 @@ The MCP2562 is a CAN BUS protocol 2.0.
 
 ## Can Bus Motor Control Message
 
-### Motor id
-### 4 unsigned byte per motor control msg
-### Unsigned byte ranges from 0 - 255.
 
-- 2 bytes for Color Manipulation
-  - 16 bits color format
-- 1 byte for motor height
-- 1 byte for interaction values
-  - 0 ~ Enable - on/off
-  - 1 ~ Push - on/off
-  - 2 ~ Pull - on/off
-  - 3 ~ Touch - on/off
-  - 4 ~ Limit Swith - on/off 
-  - 5 ~ Enable RX/TX - on/off
-  - 6 ~ Direcction -  0/up
-  - 7 ~ Direcction - 0/down
+Motor id
+4 unsigned byte per motor control msg
+Unsigned byte ranges from 0 - 255.
+
+- Motor id
+  - 2 bytes for Color Manipulation
+    - 16 bits color format
+  - 1 byte for motor height
+  - 1 byte for interaction values
+    - 0 ~ Enable - on/off
+    - 1 ~ Push - on/off
+    - 2 ~ Pull - on/off
+    - 3 ~ Touch - on/off
+    - 4 ~ Limit Swith - on/off 
+    - 5 ~ Enable RX/TX - on/off
+    - 6 ~ Direcction -  0/up
+    - 7 ~ Direcction - 0/down
