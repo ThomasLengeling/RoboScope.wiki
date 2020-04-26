@@ -1,9 +1,25 @@
 # CAN Bus Protocol
 
+A Controller Area Network (CAN bus) is a robust vehicle bus standard designed to allow microcontrollers and devices to communicate with each other's applications without a host computer. It is a message-based protocol, designed originally for multiplex electrical wiring within automobiles. For each device, the data in a frame is transmitted sequentially but in such a way that if more than one device transmits at the same time the highest priority device is able to continue while the others back off. Frames are received by all devices, including by the transmitting device.
+
+CAN is a multi-master serial bus standard for connecting Electronic Control Units (ECUs) also known as nodes. Two or more nodes are required on the CAN network to communicate. A node may interfaces to devices from simple digital logic to an embedded computer running extensive software. All nodes are connected to each other through a physically conventional two-wire bus. The wires are a twisted pair with a 120 Ω (nominal) characteristic impedance.
+
+Each node requires a microprocessor. The host processor decides what the received messages mean and what messages it wants to transmit.
+
+- Receiving: the CAN controller stores the received serial bits from the bus until an entire message is available, which can then be fetched by the host processor (usually by the CAN controller triggering an interrupt).
+- Sending: the host processor sends the transmit message(s) to a CAN controller, which transmits the bits serially onto the bus when the bus is free.
+
+- Receiving: it converts the data stream from CANbus levels to levels that the CAN controller uses. It usually has protective circuitry to protect the CAN controller.
+- Transmitting: it converts the data stream from the CAN controller to CANbus levels.
+
+Each node is able to send and receive messages, but not simultaneously. A message or Frame consists primarily of the ID (identifier), which represents the priority of the message, and up to eight data bytes. 
+
 Server and Motor controllers have two types of Can Bus transceivers. The transceivers servers as an interface between a CAN protocol controller and the physical two-wire CAN Bus;
 
 - Can Bus FD [MCP2562FD](https://www.microchip.com/wwwproducts/en/MCP2562FD)
 - Can Bus 2.0 [MCP2562](http://ww1.microchip.com/downloads/en/devicedoc/20005167c.pdf)
+
+
 
 ## Can Bus FD (Flexible Data rate)
 
