@@ -29,7 +29,7 @@ The MCP2561/2FD is a second-generation high-speed CAN transceiver from Microchip
 - 2, 5 and 8 Mbps Operation
 - Supply Pin to Interface Directly to CAN Controllers and Microcontrollers with 1.8V to 5.5V I/O
 - Maximum Propagation Delay: 120 ns
-- Data package size 36 bytes
+- Data package size 32 bytes
 
 ## CanBus 2.0
 
@@ -39,20 +39,23 @@ The MCP2562 is a CAN BUS protocol 2.0.
 - Data package size 8 bytes 
 
 
-## Can Bus Motor Control Message
+## CAN Bus Motor Control Message
 
-- Motor id.
+Each CAN Bus msgs is composed of a msg-id and 4-byte data package. Several individuals CAN Bus msgs can be sent in a single CAN Bus package, for example, the CAN Bus FD has a maximum data size of 32 bytes, which means we can send 8 Can Bus msgs in a single CAN Bus FD package.
+
+- Msg-id
+  - The msg-id is the specific motor id to be controlled. 
 - 4 unsigned byte per motor control msg.
 - Unsigned byte ranges from 0 - 255.
   - 2 bytes for Color Manipulation
-    - 16 bits color format
+    - 16-bits color range that displays 65,536 colors.
   - 1 byte for motor height
   - 1 byte for interaction values
     - 0 ~ Enable - on/off
     - 1 ~ Push - on/off
     - 2 ~ Pull - on/off
     - 3 ~ Touch - on/off
-    - 4 ~ Limit Swith - on/off 
+    - 4 ~ Limit Switch - on/off 
     - 5 ~ Enable RX/TX - on/off
-    - 6 ~ Direcction -  0/up
-    - 7 ~ Direcction - 0/down
+    - 6 ~ Direction -  0/up
+    - 7 ~ Direction - 0/down
