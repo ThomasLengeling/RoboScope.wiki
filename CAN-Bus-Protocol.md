@@ -20,6 +20,7 @@ Server and Motor controllers have two types of Can Bus transceivers. The transce
 - Can Bus 2.0 [MCP2562](http://ww1.microchip.com/downloads/en/devicedoc/20005167c.pdf)
 
 
+![Can Bus Protocol](https://github.com/ThomasLengeling/RoboScope/blob/master/Docs/Designs/CanBus/can_bus_protocol.png)
 
 ## Can Bus FD (Flexible Data rate)
 
