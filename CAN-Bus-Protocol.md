@@ -32,7 +32,12 @@ The MCP2561/2FD is a second-generation high-speed CAN transceiver from Microchip
 
 ## CanBus 2.0
 
-The MCP2562 is a CAN BUS
+The MCP2562 is a CAN BUS protocol 2.0.
 
+- Speeds up to 1Mb/s
+- Data package size 8 bytes 
+
+
+## Can Bus Message
 
 
