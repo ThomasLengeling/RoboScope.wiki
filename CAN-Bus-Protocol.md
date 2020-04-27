@@ -41,10 +41,12 @@ The MCP2562 is a CAN BUS protocol 2.0.
 
 ## CAN Bus Motor Control Message
 
+![CAN Bus Protocol](https://github.com/ThomasLengeling/RoboScope/blob/master/Docs/Designs/CanBus/25042020_CANBus.png)
+
 Each CAN Bus msgs is composed of a msg-id and 4-byte data package. Several individuals CAN Bus msgs can be sent in a single CAN Bus package, for example, the CAN Bus FD has a maximum data size of 32 bytes, which means we can send 8 Can Bus msgs in a single CAN Bus FD package.
 
-![Can Bus Protocol](https://github.com/ThomasLengeling/RoboScope/blob/master/Docs/Designs/CanBus/25042020_CANBus.png)
-
+![CAN Bus data](
+https://github.com/ThomasLengeling/RoboScope/blob/master/Docs/Designs/CanBus/25042020_CANBusData.png)
 
 - Msg-id
   - The msg-id is the specific motor id to be controlled. 
