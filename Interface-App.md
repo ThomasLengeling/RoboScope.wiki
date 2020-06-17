@@ -29,7 +29,7 @@ To communicate with the _translator_ Teensy, we're using PySerial, a library tha
     + Multiple Pixels
 * Reading: `RE` is the full command to send
   - The returned information will be in the same format as the writing command 
-    + `R`,followed by a list of pixels to update, `E`
+    + `R`, followed by a list of pixels to update, `E`
 
 ### Websockets
 
