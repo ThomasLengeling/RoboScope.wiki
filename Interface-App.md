@@ -17,7 +17,9 @@ To communicate with the _translator_ Teensy, we're using PySerial, a library tha
 * Writing: `W` is followed by a list of one or more arrays containing information on height, color, etc about the updated pixels. 
   - Each pixel array `p` will be in the following format:
     + `p[0]`: nodeID x pixelID 
-      - nodeID ranges from 0-11 and pixelID from 0-8 which means we can send this in 8 bits
+      - The CAN bus msg identifier has 11 bits
+      - For the current table, nodeID ranges from 0-11 and pixelID from 0-8, which we can fit in 8 bits
+      - For the future, for the given node size, we can have 256 nodes
     + The following 3 elements will be in the same format as the CAN bus msg described [here](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol)
     + `p[1]`: interaction byte
     + `p[2]`: motor height 
@@ -25,9 +27,10 @@ To communicate with the _translator_ Teensy, we're using PySerial, a library tha
   - Test Cases: 
     + One Pixel
     + Multiple Pixels
-* Reading: `RE` is the full command
+* Reading: `RE` is the full command to send
+  - The returned information will be in the same format as the writing command 
+    + `R`,followed by a list of pixels to update, `E`
 
- 
 ### Websockets
 
 Updates to the database from hardware input are made through consistent reading from the serial port through background threading. Updates to the app/visualization, are made through web sockets, specifically using Flask's Socket IO. 
