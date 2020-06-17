@@ -15,7 +15,7 @@ To communicate with the _translator_ Teensy, we're using PySerial, a library tha
 
 * Commands begin with either `R` or `W` to indicate reading or writing respectively. Each command ends with `E` so that we can signal when a command is over
 * Writing: `W` is followed by a list of one or more arrays containing information on height, color, etc about the updated pixels. 
-  - For each pixel, a bytearray `p` will be sent over serial in the following format:
+  - For each pixel, an array `p` will be sent over serial in the following format:
     + `p[0]`: nodeID x pixelID 
     + The following 3 elements will be in the same format as the [CAN bus msg](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol)
     + `p[1]`: interaction byte
