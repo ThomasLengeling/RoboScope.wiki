@@ -15,17 +15,12 @@ To communicate with the _translator_ Teensy, we're using PySerial, a library tha
 
 * Commands begin with either `R` or `W` to indicate reading or writing respectively. Each command ends with `E` so that we can signal when a command is over
 * Writing: `W` is followed by a list of one or more arrays containing information on height, color, etc about the updated pixels. 
-  - Each pixel array `p` will be in the following format:
+  - For each pixel, a bytearray `p` will be sent over serial in the following format:
     + `p[0]`: nodeID x pixelID 
-      - The CAN bus msg identifier has 11 bits
-      - For the current table, nodeID will range from 0-11 and pixelID from 0-8, which can be sent in 8 bits
     + The following 3 elements will be in the same format as the [CAN bus msg](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol)
     + `p[1]`: interaction byte
     + `p[2]`: motor height 
     + `p[3]`/`p[4]`: two byte color format (RGB565)
-  - Test Cases: 
-    + One Pixel
-    + Multiple Pixels
 * Reading: `RE` is the full command to send
   - The returned information will be in the same format as the writing command 
     + `R`, followed by a list of pixels to update, `E`
@@ -38,12 +33,8 @@ Updates to the database from hardware input are made through consistent reading 
 
 ## Development/Debugging 
 
-### Running the App
-
-Once you clone this repo or download the files: 
-- in Terminal, cd into the app/backend folder
-- run `python main.py`
-- go to `localhost:5000` to access app
+- To run the app, run `main.py` in the app/backend folder and go to `localhost:5000` to access app
+- If any changes to the frontend are made, run `npm run build` once in the app/frontend folder
 
 ### Debugging
 - Make sure to have an Arduino connected to the computer.
@@ -51,9 +42,4 @@ Once you clone this repo or download the files:
     - in `serialcomm.py`, change the serial route to the route to your Arduino which can be found using the Arduino IDE
 - Make sure to have flask installed on your computer. 
 
-### Frontend 
-
-If any changes to the frontend are made:
-- in Terminal, cd into the app/frontend folder
-- run `npm run build`
 
