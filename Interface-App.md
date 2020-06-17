@@ -20,7 +20,7 @@ To communicate with the _translator_ Teensy, we're using PySerial, a library tha
       - The CAN bus msg identifier has 11 bits
       - For the current table, nodeID ranges from 0-11 and pixelID from 0-8, which we can fit in 8 bits
       - For the future, for the given node size, we can have 256 nodes
-    + The following 3 elements will be in the same format as the CAN bus msg described [here](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol)
+    + The following 3 elements will be in the same format as the [CAN bus msg](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol)
     + `p[1]`: interaction byte
     + `p[2]`: motor height 
     + `p[3]`/`p[4]`: two byte color format (RGB565)
