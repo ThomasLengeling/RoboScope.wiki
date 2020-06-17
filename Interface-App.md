@@ -7,11 +7,26 @@ The following information is maintained in a SQLite database:
 
 ## Hardware Communication
 
-### USB Serial
+### USB Serial Protocol
 
-To communicate with the Teensy, we're using PySerial, a library that provides access to and support for serial connections. Based on the [PyDuino](https://github.com/lite-david/PyDuino) library, we have created our own serial processing format documented below:
+To communicate with the _translator_ Teensy, we're using PySerial, a library that provides access to and support for serial connections. Based on the [PyDuino](https://github.com/lite-david/PyDuino) library, we have created our own serial processing format documented below:
 
-[fill in with exact formatting/meaning of commands]
+[fill in with exact formatting/meaning of commands as we go]
+
+* Commands begin with either `R` or `W` to indicate reading or writing respectively. Each command ends with `E` so that we can signal when a command is over
+* Writing: `W` is followed by a list of one or more arrays containing information on height, color, etc about the updated pixels. 
+  - Each pixel array `p` will be in the following format:
+    + `p[0]`: nodeID x pixelID 
+      - nodeID ranges from 0-11 and pixelID from 0-8 which means we can send this in 8 bits
+    + The following 3 elements will be in the same format as the CAN bus msg described [here](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol)
+    + `p[1]`: interaction byte
+    + `p[2]`: motor height 
+    + `p[3]`/`p[4]`: two byte color format (RGB565)
+  - Test Cases: 
+    + One Pixel
+    + Multiple Pixels
+* Reading: `RE` is the full command
+
  
 ### Websockets
 
