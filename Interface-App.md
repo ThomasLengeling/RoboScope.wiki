@@ -21,6 +21,7 @@ Changes to the digital table will get encoded as commands, which will then get s
     + `p[2]`: motor height 
     + `p[3]`/`p[4]`: two byte color format (RGB565)
     + See the [CAN bus msg](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol) format for more details
+  - Upon being received by the translator, the array of pixel information is processed into a multidimensional byte array that can be then processed into CAN bus msgs as described in the [Data Pipeline](https://github.com/ThomasLengeling/RoboScope/wiki/Data-Protocol)
 * Reading: `RE` is the full command to send
   - The returned information will be in the same format as the writing command 
     + `R`, followed by a list of pixels to update, `E`
