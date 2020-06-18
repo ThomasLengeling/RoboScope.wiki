@@ -1,15 +1,15 @@
-The interface app is a digital, interactive representation of the physical table. The current key components are the data handling and communication with the table and the visualization, which will be expanded upon further. The technology stack being used is Flask backend, React frontend ([CRA](https://github.com/facebook/create-react-app#create-react-app--) boilerplate), and SQL database. You can find the repo of the app [here](https://github.com/ayeshaali/RoboScopeApp).
+The interface app is a digital, interactive representation of the physical table. The current key components are the data handling and communication with the table and the graphical user interface, which will be expanded upon further. The technology stack being used is Flask backend, React frontend ([CRA](https://github.com/facebook/create-react-app#create-react-app--) boilerplate), and SQL database. You can find the repo of the app [here](https://github.com/ayeshaali/RoboScopeApp).
 
 ## Pixel Matrix Database
 
-The following information is maintained in a SQLite database: 
+The following pixel properties are maintained in a SQLite database: 
 ![db img](https://github.com/ThomasLengeling/RoboScope/blob/master/Docs/imgs/sql%20db.png)
 
 ## Hardware Communication
 
 ### USB Serial Protocol
 
-To communicate with the _translator_ Teensy, we're using PySerial, a library that provides access to and support for serial connections. Based on the [PyDuino](https://github.com/lite-david/PyDuino) library, we have created our own serial processing format documented below:
+Changes to the digital table will get encoded as commands, which will then get sent to the physical table. The physical table will then update to match the digital representation. To communicate with the table, we're using PySerial, a library that provides access to and support for serial connections. Based on the [PyDuino](https://github.com/lite-david/PyDuino) library, we have created our own serial processing format documented below:
 
 [fill in with exact formatting/meaning of commands as we go]
 
