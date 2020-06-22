@@ -16,12 +16,13 @@ Changes to the digital table will get encoded as commands, which will then get s
 * Commands begin with either `R` or `W` to indicate reading or writing respectively. Each command ends with `E` so that we can signal when a command is over
 * Writing: `W` is followed by a list of one or more arrays containing information on height, color, etc about the updated pixels. 
   - For each pixel, an array `p` will be sent over serial in the following format:
-    + `p[0]`: nodeID x pixelID 
-    + `p[1]`: interaction byte
-    + `p[2]`: motor height 
-    + `p[3]`/`p[4]`: two byte color format (RGB565)
+    + `p[0]`: nodeID 
+    + `p[1]`: pixelID 
+    + `p[2]`: interaction byte
+    + `p[3]`: motor position
+    + `p[4]`/`p[5]`: two byte color format (RGB565)
     + See the [CAN bus msg](https://github.com/ThomasLengeling/RoboScope/wiki/CAN-Bus-Protocol) format for more details
-  - Upon being received by the translator, the array of pixel information is processed into a multidimensional byte array that can be then processed into CAN bus msgs as described in the [Data Pipeline](https://github.com/ThomasLengeling/RoboScope/wiki/Data-Protocol)
+  - Upon being received by the translator, the array of pixel information is processed into an array of `Pixels` (where `Pixel` is a struct with the properties above) that can be then processed into CAN bus msgs as described in the [Data Pipeline](https://github.com/ThomasLengeling/RoboScope/wiki/Data-Protocol)
 * Reading: `RE` is the full command to send
   - The returned information will be in the same format as the writing command 
     + `R`, followed by a list of pixels to update, `E`
